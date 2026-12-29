@@ -14,7 +14,7 @@ Windows and Android. Free, and no account needed.
 </h3>
 
 <p align="center">
-<b><!--exe-->315 KB<!----> on Windows. <!--apk-->93 KB<!----> on Android.</b> Both together are smaller than one photo.<br>
+<b><!--exe-->326 KB<!----> on Windows. <!--apk-->101 KB<!----> on Android.</b> Both together are smaller than one photo.<br>
 <b>Away from home?</b> Hopp is made to reach your own devices through <a href="#away-from-home">Tailscale</a>.
 </p>
 
@@ -22,9 +22,9 @@ Windows and Android. Free, and no account needed.
 
 ## Drag. Drop. Done.
 
-Drag a file onto the button and let go over the device you want. Or click the button and choose a file. If sending stops halfway, send it again and Hopp carries on where it stopped.
+Drag a file onto the button and let go. Hopp holds it, and one click on a device sends it. Or click the button and choose a file. If sending stops halfway, send it again and Hopp carries on where it stopped.
 
-<img src="pictures/drag.gif" alt="A photo is dragged onto the Hopp button and dropped on Grandma's tablet" width="100%">
+<img src="pictures/drag.gif" alt="A photo is dropped on the Hopp button, and a click on Grandma's tablet sends it" width="100%">
 
 **[Watch the Hopp video](https://godgeous.github.io/hopp/#video)** (2 minutes, with sound)
 

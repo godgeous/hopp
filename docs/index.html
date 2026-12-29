@@ -58,9 +58,21 @@ canvas{display:block}
 #stage.pick .dev{transform:none;opacity:1;visibility:visible}
 #stage.pick .dev.on{transform:scale(1.18);box-shadow:0 0 0 5px #fff}
 #stage.pick #say{visibility:hidden}
+#hopp{transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+#stage.hold #hopp{transform:translateX(-78%) scale(.7)}
+#stage.hold #say{visibility:hidden}
+#list{position:absolute;left:41%;right:0;top:50%;transform:translateY(-50%);background:#2e3440;color:#eceff4;border:1px solid #4c566a;border-radius:16px;padding:14px;box-shadow:0 18px 34px #0f2a3d77;z-index:4}
+#list[hidden]{display:none}
+#list b{display:block;font-size:17px;line-height:1.25;padding-right:34px}
+#list small{display:block;font-size:14px;color:#c6cedb;margin:4px 0 10px}
+#list button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:6px;padding:5px 10px;border:1px solid #4c566a;border-radius:10px;background:#3b4252;color:#eceff4;font-size:15px;font-weight:600;text-align:left;line-height:1.2}
+#list button:hover{background:#4c566a}
+#list button i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px/1 "Segoe UI",system-ui,sans-serif}
+#list #no{position:absolute;right:6px;top:4px;width:44px;margin:0;border:0;background:none;font-size:22px;font-weight:400;justify-content:center}
 #photo{position:absolute;left:4%;top:80%;width:19%;aspect-ratio:4/3;padding:0;border:4px solid #fff;border-radius:8px;overflow:hidden;background:#9fd6ee;transform:rotate(-6deg);box-shadow:0 8px 14px #12324a66;touch-action:none;cursor:grab;z-index:3}
 #photo svg{display:block;width:100%;height:100%;pointer-events:none}
 #photo.back{transition:left .35s,top .35s,transform .35s,opacity .2s}
+#photo.on{left:23%;top:30%;width:13%;transform:rotate(8deg);cursor:default}
 #photo.held{cursor:grabbing;transform:rotate(3deg) scale(1.08)}
 #stage.pick #photo:not(.held){opacity:0;pointer-events:none}
 #photo.gone{opacity:0;pointer-events:none}
@@ -154,16 +166,17 @@ label.sw input:checked{background:var(--accent)}label.sw input:checked::after{le
     <a class="key" href="https://github.com/godgeous/hopp/releases/latest/download/Hopp.apk">Get it for Android</a>
    </div>
    <ul id="facts">
-    <li><b><!--exe-->315 KB<!----></b> on Windows</li>
-    <li><b><!--apk-->93 KB<!----></b> on Android</li>
+    <li><b><!--exe-->326 KB<!----></b> on Windows</li>
+    <li><b><!--apk-->101 KB<!----></b> on Android</li>
     <li><a href="#away"><b>Away from home?</b> Hopp is made to reach your devices through Tailscale</a></li>
    </ul>
    <p style="font-size:16px">Both apps together are smaller than one photo. Free, and no account needed.</p>
   </div>
   <div id="stage">
    <button id="hopp" aria-label="The Hopp button. Press it"><canvas></canvas></button>
-   <div id="say" role="status"><span>Drag the photo onto me</span></div>
+   <div id="say" role="status"><span>Drop the photo on me</span></div>
    <button id="photo" aria-label="A photo. Press to choose who gets it"><svg viewBox="0 0 80 60" preserveAspectRatio="xMidYMid slice"><path fill="#9fd6ee" d="M0 0h80v60H0z"/><circle cx="60" cy="16" r="8" fill="#ffd34d"/><path fill="#3f9d74" d="M0 60 26 20l26 40z"/><path fill="#2a7c5c" d="m34 60 18-24 20 24z"/></svg></button>
+   <div id="list" role="group" aria-label="Click a device to send" hidden><b>Click a device to send</b><small>Holiday.jpg</small><button id="no" aria-label="Don't send">×</button></div>
   </div>
  </div>
 </section>
@@ -293,13 +306,18 @@ const devs = people.map(([name, short, colour], i) => {
   const a = i / 5 * Math.PI * 2 - Math.PI / 2, b = document.createElement('button'), n = document.createElement('i')
   b.className = 'dev'; b.style.cssText = `left:${50 + 38 * Math.cos(a)}%;top:${50 + 38 * Math.sin(a)}%;background:${colour};--dx:${-150 * Math.cos(a)}%;--dy:${-150 * Math.sin(a)}%`
   n.textContent = name; b.append(n, short); b.setAttribute('aria-label', 'Send to ' + name); stage.append(b)
-  b.onclick = () => send(name); return b
+  b.tabIndex = -1; b.onclick = () => send(name)
+  const row = document.createElement('button'), face = document.createElement('i'); face.textContent = short; face.style.background = colour
+  row.append(face, name); row.onclick = () => send(name); $('#list').append(row); return b
 })
+// what was dropped on the button waits until a device is clicked
+function hold(on) { stage.classList.toggle('hold', on); $('#list').hidden = !on; photo.classList.toggle('on', on); if (on) { pick(false); home(); tick(420, .07) } }
+$('#no').onclick = () => { tick(); hold(false); say('Drop the photo on me'); photo.focus({ preventScroll: true }) }
 function pick(on) { stage.classList.toggle('pick', on); main.over = on ? 1 : 0; if (!on) devs.forEach(d => d.classList.remove('on')) }
 function home() { photo.classList.add('back'); photo.classList.remove('held'); photo.style.left = photo.style.top = '' }
 async function send(name) {
   if (busy) return; busy = true
-  tick(500, .08); photo.classList.add('gone'); pick(false); main.m.part = main.part = 0; main.m.since = 0; main.send = 1
+  tick(500, .08); photo.classList.add('gone'); pick(false); hold(false); main.m.part = main.part = 0; main.m.since = 0; main.send = 1
   for (let p = 0; p <= 100; p += 4) { main.part = p / 100; say(`Sending to ${name}: ${p}%`); await wait(75) }
   main.send = 0; say(`It's on ${name}!`); tick(1300, .12); setTimeout(() => tick(1700, .14), 110); await hop(main, 1900)
   home(); photo.classList.remove('gone'); say('Again?'); busy = false
@@ -309,7 +327,7 @@ function over(x, y) {
   devs.forEach(d => { const r = d.getBoundingClientRect(), k = Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2); if (k < r.width * .8 && k < near) { near = k; best = d } })
   devs.forEach(d => { if (d === best && !d.classList.contains('on')) tick(1100); d.classList.toggle('on', d === best) }); return best
 }
-photo.onpointerdown = e => { if (busy) return; held = { x: e.clientX, y: e.clientY, moved: false }; photo.setPointerCapture(e.pointerId); photo.classList.remove('back'); photo.classList.add('held'); tick() }
+photo.onpointerdown = e => { dragged = false; if (busy || stage.classList.contains('hold')) return; held = { x: e.clientX, y: e.clientY, moved: false }; photo.setPointerCapture(e.pointerId); photo.classList.remove('back'); photo.classList.add('held'); tick() }
 photo.onpointermove = e => {
   if (!held) return
   if (Math.hypot(e.clientX - held.x, e.clientY - held.y) > 6) held.moved = true
@@ -323,10 +341,11 @@ let dragged = false
 photo.onpointerup = photo.onpointercancel = e => {
   if (!held) return; dragged = held.moved; held = null; photo.classList.remove('held'); if (!dragged) return
   const d = e.type === 'pointerup' && stage.classList.contains('pick') && devs.find(x => x.classList.contains('on'))
-  if (d) send(people[devs.indexOf(d)][0]); else { pick(false); home(); say('Drop it on a device') }
+  const s = stage.getBoundingClientRect(), onHopp = e.type === 'pointerup' && Math.hypot(e.clientX - s.left - s.width / 2, e.clientY - s.top - s.height / 2) < s.width * .27
+  if (d) send(people[devs.indexOf(d)][0]); else if (onHopp) hold(true); else { pick(false); home(); say('Drop it on me') }
 }
-photo.onclick = () => { if (dragged) { dragged = false; return } if (!busy) { pick(!stage.classList.contains('pick')) } }
-$('#hopp').onclick = () => { if (busy) return; tick(620, .06); if (stage.classList.contains('pick')) pick(false); else { hop(main, 1300); say('Drag the photo onto me') } }
+photo.onclick = () => { if (dragged) { dragged = false; return } if (!busy && !stage.classList.contains('hold')) { hold(true); $('#list button:not(#no)').focus({ preventScroll: true }) } }
+$('#hopp').onclick = () => { if (busy) return; tick(620, .06); if (!stage.classList.contains('hold')) { hop(main, 1300); say('Drop the photo on me') } }
 $('#hopp').onpointerenter = () => { if (!busy) main.over = 1 }
 $('#hopp').onpointerleave = () => { if (!stage.classList.contains('pick')) main.over = 0 }
 
