@@ -15,6 +15,8 @@ Windows and Android. Free, and no account needed.
 
 <p align="center">Both are tiny: about 0.3 MB for Windows and 0.1 MB for Android.</p>
 
+<p align="center"><img src="pictures/csharp.svg" alt="The Windows app is written in C#" height="40">&nbsp;&nbsp;<img src="pictures/java.svg" alt="The Android app is written in Java" height="40"></p>
+
 ## Drag. Drop. Done.
 
 Drag a file onto the button and let go over the device you want. Or click the button and choose a file. If sending stops halfway, send it again and Hopp carries on where it stopped.

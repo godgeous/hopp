@@ -1,0 +1,4 @@
+# These files are the website. They are not what Hopp is written in
+docs/** linguist-documentation
+*.html linguist-detectable=false
+*.js linguist-detectable=false

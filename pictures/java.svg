@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="40" viewBox="0 0 210 40" role="img" aria-label="Android: Java">
+<clipPath id="a"><rect width="210" height="40" rx="12"/></clipPath>
+<g clip-path="url(#a)"><path fill="#2e3440" d="M0 0h122v40H0z"/><path fill="#FF6F59" d="M122 0h88v40h-88z"/></g>
+<g font-family="Segoe UI,system-ui,Helvetica,Arial,sans-serif" font-size="17" text-anchor="middle"><text x="61" y="26" fill="#eceff4" font-weight="600">Android</text><text x="166" y="26" fill="#3b1220" font-weight="800">Java</text></g>
+</svg>
