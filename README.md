@@ -22,7 +22,7 @@ Windows and Android. Free, and no account needed.
 
 ## Drag. Drop. Done.
 
-Drag a file onto the button and let go. Hopp holds it, and one click on a device sends it. Or click the button and choose a file. If sending stops halfway, send it again and Hopp carries on where it stopped.
+Drag a file onto the button and let go. Hopp holds it, and one click on a device sends it. If only one device is connected, the file goes there straight away. Or click the button and choose a file. If sending stops halfway, send it again and Hopp carries on where it stopped.
 
 <img src="pictures/drag.gif" alt="A photo is dropped on the Hopp button, and a click on Grandma's tablet sends it" width="100%">
 
