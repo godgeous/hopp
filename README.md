@@ -21,7 +21,7 @@ Drag a file onto the button and let go over the device you want. Or click the bu
 
 <img src="pictures/drag.gif" alt="A photo is dragged onto the Hopp button and dropped on Grandma's tablet" width="100%">
 
-**[Watch the Hopp video](https://github.com/godgeous/hopp/blob/main/Hopp%20video.mp4)** (2 minutes, with sound)
+**[Watch the Hopp video](https://godgeous.github.io/hopp/#video)** (2 minutes, with sound)
 
 ## Say something
 
@@ -68,5 +68,3 @@ Hopp is made to work with [Tailscale](https://tailscale.com), a separate app tha
 ## Happy with Hopp?
 
 Give it a star at the top of this page. If something doesn't work, [tell me about it](https://github.com/godgeous/hopp/issues).
-
-<p align="center">Conceptualized by Godgeous</p>

@@ -89,6 +89,8 @@ canvas{display:block}
 #dots [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--accent)}
 #theme{font-weight:700}
 
+#video video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;margin-top:36px;background:#2e3440}
+
 /* away from home */
 #away{background:#151a3a;color:#fff}
 #away p{color:#d5daf2}#away a{color:#93cad9}
@@ -171,6 +173,12 @@ label.sw input:checked{background:var(--accent)}label.sw input:checked::after{le
  </div>
 </div></section>
 
+<section class="band" id="video"><div class="in">
+ <h2>Watch it hop</h2>
+ <p>Two minutes, best with the sound on.</p>
+ <video src="video.mp4" poster="hopp.png" controls playsinline preload="none"></video>
+</div></section>
+
 <section class="band" id="away"><div class="in two">
  <div>
   <h2>A longer hop</h2>
@@ -200,8 +208,6 @@ label.sw input:checked{background:var(--accent)}label.sw input:checked::after{le
  <p>Did you know?</p>
  <p id="fact" aria-live="polite"></p>
  <div class="keys"><button class="key quiet" id="more">Another one</button><a class="key" href="https://github.com/godgeous/hopp">Give Hopp a star</a></div>
- <p style="margin-top:34px"><a style="color:#93cad9" href="https://github.com/godgeous/hopp/blob/main/Hopp%20video.mp4">Watch the video</a></p>
- <p>Conceptualized by Godgeous</p>
 </div></section>
 
 <button id="edge" aria-label="Back to the top"><canvas></canvas></button>
@@ -359,10 +365,10 @@ wake()
 const facts = ['Two blue ticks mean your message has been read.', 'The first text message, sent in 1992, said "Merry Christmas".', 'If sending stops halfway, send the file again. Hopp carries on where it stopped.', 'The first computer mouse was made of wood.', 'Your files go straight to your other device. Hopp keeps no copy online.', 'Bluetooth is named after a Danish king, Harald Bluetooth.', 'You can change how Hopp looks. There are eight icons to choose from in Settings.', 'A happy rabbit hops and twists in the air. This is called a binky.', 'You only need to connect a device once. Hopp remembers it.', 'The first webcam watched a coffee pot, so nobody walked to an empty one.', 'Hopp locks your files and messages on the way. Only your devices can open them.', 'An octopus has three hearts.']
 let f = Math.floor(Math.random() * facts.length)
 const fact = () => $('#fact').textContent = facts[f++ % facts.length]
-const film = $('#logo video'), play = () => { film.currentTime = 0; film.play().catch(() => film.load()) }
+const film = $('#logo video'), play = async () => { try { film.currentTime = 0; await film.play(); return true } catch { film.load() } }
 fact(); $('#more').onclick = () => { tick(); fact() }; $('#logo').onclick = () => { tick(500, .1); play() }
 if (still) film.onloadedmetadata = () => film.currentTime = film.duration - .1
-else new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { play(); o.disconnect() } }, { threshold: .6 }).observe(film)
+else new IntersectionObserver(async (l, o) => { if (l[l.length - 1].isIntersecting && await play()) o.disconnect() }, { threshold: .6 }).observe(film)
 
 requestAnimationFrame(frame)
 }
