@@ -1,0 +1,72 @@
+<p align="center"><img src="pictures/hopp.png" alt="Hopp. Files. Folders. Chat. Fun." width="100%"></p>
+
+<p align="center">
+<b>A small round button that sends files and messages between your own devices.</b><br>
+Windows and Android. Free, and no account needed.
+</p>
+
+<h2 align="center"><a href="https://godgeous.github.io/hopp/">Play with Hopp in your browser</a></h2>
+
+<h3 align="center">
+<a href="https://github.com/godgeous/hopp/releases/latest/download/Hopp.exe">Get Hopp for Windows</a>
+&nbsp;·&nbsp;
+<a href="https://github.com/godgeous/hopp/releases/latest/download/Hopp.apk">Get Hopp for Android</a>
+</h3>
+
+<p align="center">Both are tiny: about 0.3 MB for Windows and 0.1 MB for Android.</p>
+
+## Drag. Drop. Done.
+
+Drag a file onto the button and let go over the device you want. Or click the button and choose a file. If sending stops halfway, send it again and Hopp carries on where it stopped.
+
+<img src="pictures/drag.gif" alt="A photo is dragged onto the Hopp button and dropped on Grandma's tablet" width="100%">
+
+**[Watch the Hopp video](https://github.com/godgeous/hopp/blob/main/Hopp%20video.mp4)** (2 minutes, with sound)
+
+## Say something
+
+Hopp has a chat too. One tick means your message is on its way, two ticks mean it arrived, and two blue ticks mean it was read. You can also send files or a message to many devices at once. There are 13 themes to choose from.
+
+<img src="pictures/chat.png" alt="The Hopp chat window" width="100%">
+
+## Pick a face
+
+Eight buttons, and each one moves in its own way. If you want it out of the way, let it slide off the edge of the screen.
+
+<img src="pictures/icons.png" alt="Buddy, Together, Pinwheel, Open door, Parcel, Pulse, Lighthouse and Spring" width="100%">
+
+## Start in three steps
+
+1. Put Hopp on both devices and open it. Both must use the same Wi-Fi.
+2. Choose the other device. It shows six numbers.
+3. Type the six numbers. You only do this once for each device.
+
+Hopp has a short guide in large text for anyone who isn't used to apps.
+
+### On Windows
+
+Works on Windows 10 and 11, on Intel, AMD and ARM. Open `Hopp.exe` and choose **Install**. You don't need a password.
+
+Windows may say that it protected your PC, because Hopp is new and doesn't have a paid certificate. If you got the file from this page, choose **More info**, then **Run anyway**. Windows may also ask about network access. Hopp needs it to find your other devices.
+
+### On Android
+
+Works on Android 10 and newer. Open `Hopp.apk`. Android asks you to allow installing from your browser, because Hopp isn't in the Play Store.
+
+## Away from home
+
+<img src="pictures/tailscale.png" alt="A home and a café joined by a bridge" width="100%">
+
+Hopp is made to work with [Tailscale](https://tailscale.com), a separate app that joins your devices when they aren't on the same Wi-Fi. Put Tailscale on both devices, then add the other device in Hopp by its Tailscale address. This part is new and hasn't had much testing, so please [say how it goes](https://github.com/godgeous/hopp/issues).
+
+## Good to know
+
+- Files and messages go straight from one of your devices to the other. Hopp keeps no copy online.
+- They are locked on the way with a key that only your two devices have.
+- Hopp looks on this page for a new version once a day. You can turn that off in Settings. Nothing is installed until you say so, and your chats stay.
+
+## Happy with Hopp?
+
+Give it a star at the top of this page. If something doesn't work, [tell me about it](https://github.com/godgeous/hopp/issues).
+
+<p align="center">Conceptualized by Godgeous</p>
