@@ -14,7 +14,7 @@ Windows and Android. Free, and no account needed.
 </h3>
 
 <p align="center">
-<b><!--exe-->308 KB<!----> on Windows. <!--apk-->89 KB<!----> on Android.</b> Both together are smaller than one photo.<br>
+<b><!--exe-->315 KB<!----> on Windows. <!--apk-->93 KB<!----> on Android.</b> Both together are smaller than one photo.<br>
 <b>Away from home?</b> Hopp is made to reach your own devices through <a href="#away-from-home">Tailscale</a>.
 </p>
 
