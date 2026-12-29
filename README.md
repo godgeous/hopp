@@ -1,4 +1,4 @@
-<p align="center"><img src="pictures/hopp.png" alt="Hopp. Files. Folders. Chat. Fun." width="100%"></p>
+<p align="center"><img src="docs/share.png" alt="Hopp. Files and chat between your own devices, on Windows and Android" width="100%"></p>
 
 <p align="center">
 <b>A small round button that sends files and messages between your own devices.</b><br>
@@ -13,7 +13,10 @@ Windows and Android. Free, and no account needed.
 <a href="https://github.com/godgeous/hopp/releases/latest/download/Hopp.apk">Get Hopp for Android</a>
 </h3>
 
-<p align="center">Both are tiny: about 0.3 MB for Windows and 0.1 MB for Android.</p>
+<p align="center">
+<b><!--exe-->308 KB<!----> on Windows. <!--apk-->89 KB<!----> on Android.</b> Both together are smaller than one photo.<br>
+<b>Away from home?</b> Hopp is made to reach your own devices through <a href="#away-from-home">Tailscale</a>.
+</p>
 
 <p align="center"><img src="pictures/csharp.svg" alt="The Windows app is written in C#" height="40">&nbsp;&nbsp;<img src="pictures/java.svg" alt="The Android app is written in Java" height="40"></p>
 
