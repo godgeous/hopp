@@ -14,7 +14,7 @@ Windows and Android. Free, and no account needed.
 </h3>
 
 <p align="center">
-<b><!--exe-->374 KB<!----> on Windows. <!--apk-->117 KB<!----> on Android.</b> Both together are smaller than one photo.<br>
+<b><!--exe-->366 KB<!----> on Windows. <!--apk-->117 KB<!----> on Android.</b> Both together are smaller than one photo.<br>
 <b>Away from home?</b> Hopp reaches your own devices through <a href="#away-from-home">Tailscale</a>.
 </p>
 
@@ -82,6 +82,14 @@ Hopp works with [Tailscale](https://tailscale.com), a separate app that joins yo
 ## What's new
 
 <!--new-->
+**Hopp 1.8**
+
+- **Windows:** Ctrl+Alt+Shift+B brings the button to the front, instead of pressing Ctrl twice.
+- **Windows:** Hopp no longer looks at every key you press.
+- Both apps were tidied up inside.
+
+<details><summary>Earlier versions</summary>
+
 **Hopp 1.7**
 
 - Paste: send a text, a picture or files you copied. Look for it in the panel and in a chat.
@@ -91,8 +99,6 @@ Hopp works with [Tailscale](https://tailscale.com), a separate app that joins yo
 - **Android:** Four clear icons and a gear. On a tablet, the latest chat opens beside your devices.
 - **Windows:** The word Failed goes away after a send that works.
 - **Windows:** The taskbar shows the icon you chose.
-
-<details><summary>Earlier versions</summary>
 
 **Hopp 1.6**
 
