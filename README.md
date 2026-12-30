@@ -14,7 +14,7 @@ Windows and Android. Free, and no account needed.
 </h3>
 
 <p align="center">
-<b><!--exe-->326 KB<!----> on Windows. <!--apk-->101 KB<!----> on Android.</b> Both together are smaller than one photo.<br>
+<b><!--exe-->359 KB<!----> on Windows. <!--apk-->109 KB<!----> on Android.</b> Both together are smaller than one photo.<br>
 <b>Away from home?</b> Hopp is made to reach your own devices through <a href="#away-from-home">Tailscale</a>.
 </p>
 
@@ -42,7 +42,7 @@ Eight buttons, and each one moves in its own way. If you want it out of the way,
 
 ## Start in three steps
 
-1. Put Hopp on both devices and open it. Both must use the same Wi-Fi.
+1. Put Hopp on both devices and open it. Both must use the same Wi-Fi. [No Wi-Fi around?](#no-wi-fi-around)
 2. Choose the other device. It shows six numbers.
 3. Type the six numbers. You only do this once for each device.
 
@@ -58,6 +58,12 @@ Windows may say that it protected your PC, because Hopp is new and doesn't have 
 
 Works on Android 10 and newer. Open `Hopp.apk`. Android asks you to allow installing from your browser, because Hopp isn't in the Play Store.
 
+## No Wi-Fi around?
+
+One device makes a small network of its own, and the other joins it with a password or a QR code. Then Hopp works as always. Choose **Connect without Wi-Fi** where you add a device. The small network has no internet, and it ends when you press **Stop** or close Hopp. On Android 10 to 12, Android asks for your location first, because it counts finding devices nearby as location. Hopp doesn't use where you are.
+
+This is new in 1.6 and may not work on every device, so please [say how it goes](https://github.com/godgeous/hopp/issues).
+
 ## Away from home
 
 <img src="pictures/tailscale.png" alt="A home and a café joined by a bridge" width="100%">
@@ -68,6 +74,7 @@ Hopp is made to work with [Tailscale](https://tailscale.com), a separate app tha
 
 - Files and messages go straight from one of your devices to the other. Hopp keeps no copy online.
 - They are locked on the way with a key that only your two devices have.
+- **History** lists every file you sent and received. You can search it, clear it and save it as a file. It stays on your device.
 - Hopp looks on this page for a new version once a day. You can turn that off in Settings. Nothing is installed until you say so, and your chats stay.
 
 ## Happy with Hopp?
