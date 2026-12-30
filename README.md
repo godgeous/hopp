@@ -82,13 +82,19 @@ Hopp works with [Tailscale](https://tailscale.com), a separate app that joins yo
 ## What's new
 
 <!--new-->
+**Hopp 1.9**
+
+- **Android:** When your phone shares its hotspot, it now finds the PC that uses it.
+- **Android:** The Share menu shows the icon you chose, and notifications show one icon, not two.
+- **Windows:** Nothing new here. This version has fixes for Android only.
+
+<details><summary>Earlier versions</summary>
+
 **Hopp 1.8**
 
 - **Windows:** Ctrl+Alt+Shift+B brings the button to the front, instead of pressing Ctrl twice.
 - **Windows:** Hopp no longer looks at every key you press.
 - Both apps were tidied up inside.
-
-<details><summary>Earlier versions</summary>
 
 **Hopp 1.7**
 
