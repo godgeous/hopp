@@ -14,8 +14,8 @@ Windows and Android. Free, and no account needed.
 </h3>
 
 <p align="center">
-<b><!--exe-->359 KB<!----> on Windows. <!--apk-->109 KB<!----> on Android.</b> Both together are smaller than one photo.<br>
-<b>Away from home?</b> Hopp is made to reach your own devices through <a href="#away-from-home">Tailscale</a>.
+<b><!--exe-->374 KB<!----> on Windows. <!--apk-->117 KB<!----> on Android.</b> Both together are smaller than one photo.<br>
+<b>Away from home?</b> Hopp reaches your own devices through <a href="#away-from-home">Tailscale</a>.
 </p>
 
 <p align="center"><img src="pictures/csharp.svg" alt="The Windows app is written in C#" height="40">&nbsp;&nbsp;<img src="pictures/java.svg" alt="The Android app is written in Java" height="40"></p>
@@ -52,7 +52,9 @@ Hopp has a short guide in large text for anyone who isn't used to apps.
 
 Works on Windows 10 and 11, on Intel, AMD and ARM. Open `Hopp.exe` and choose **Install**. You don't need a password.
 
-Windows may say that it protected your PC, because Hopp is new and doesn't have a paid certificate. If you got the file from this page, choose **More info**, then **Run anyway**. Windows may also ask about network access. Hopp needs it to find your other devices.
+**Windows may show a blue window that says it protected your PC.** It does this with new apps whose maker hasn't paid for a certificate. If you got the file from this page, choose **More info**, then **Run anyway**.
+
+Windows may also ask about network access. Hopp needs it to find your other devices.
 
 ### On Android
 
@@ -62,13 +64,13 @@ Works on Android 10 and newer. Open `Hopp.apk`. Android asks you to allow instal
 
 One device makes a small network of its own, and the other joins it with a password or a QR code. Then Hopp works as always. Choose **Connect without Wi-Fi** where you add a device. The small network has no internet, and it ends when you press **Stop** or close Hopp. On Android 10 to 12, Android asks for your location first, because it counts finding devices nearby as location. Hopp doesn't use where you are.
 
-This is new in 1.6 and may not work on every device, so please [say how it goes](https://github.com/godgeous/hopp/issues).
+Whether it works depends on the Wi-Fi in your devices. If it doesn't, please [tell me which ones](https://github.com/godgeous/hopp/issues).
 
 ## Away from home
 
 <img src="pictures/tailscale.png" alt="A home and a café joined by a bridge" width="100%">
 
-Hopp is made to work with [Tailscale](https://tailscale.com), a separate app that joins your devices when they aren't on the same Wi-Fi. Put Tailscale on both devices, then add the other device in Hopp by its Tailscale address. This part is new and hasn't had much testing, so please [say how it goes](https://github.com/godgeous/hopp/issues).
+Hopp works with [Tailscale](https://tailscale.com), a separate app that joins your devices when they aren't on the same Wi-Fi. Put Tailscale on both devices, then add the other device in Hopp by its Tailscale address.
 
 ## Good to know
 
@@ -76,6 +78,42 @@ Hopp is made to work with [Tailscale](https://tailscale.com), a separate app tha
 - They are locked on the way with a key that only your two devices have.
 - **History** lists every file you sent and received. You can search it, clear it and save it as a file. It stays on your device.
 - Hopp looks on this page for a new version once a day. You can turn that off in Settings. Nothing is installed until you say so, and your chats stay.
+
+## What's new
+
+<!--new-->
+**Hopp 1.7**
+
+- Paste: send a text, a picture or files you copied. Look for it in the panel and in a chat.
+- Send to several devices at once, and see for each one if it arrived.
+- Share Hopp with your friends, watch the video, and open the website. See About and the guide.
+- **Android:** Swipe or hold a file to send it on. In other apps, Share shows your devices by name.
+- **Android:** Four clear icons and a gear. On a tablet, the latest chat opens beside your devices.
+- **Windows:** The word Failed goes away after a send that works.
+- **Windows:** The taskbar shows the icon you chose.
+
+<details><summary>Earlier versions</summary>
+
+**Hopp 1.6**
+
+- Connect without Wi-Fi: two devices can connect directly, for when there is no Wi-Fi.
+- History: every file you sent and received. You can search it and save it.
+- **Windows:** Add a device shows the devices nearby by itself.
+
+**Hopp 1.5**
+
+- **Windows:** One click on the button to send a file, chat or open Settings.
+- **Windows:** The small button is a little smaller.
+
+**Hopp 1.4**
+
+- **Android:** Hopp rests after 10 minutes without Wi-Fi, to save the battery.
+- **Android:** Send a file, a folder or to many devices from the first screen.
+- **Windows:** Drop files on the button, and they wait there until you choose a device.
+- The guide explains what is in the menu.
+
+</details>
+<!--/new-->
 
 ## Happy with Hopp?
 

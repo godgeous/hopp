@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width">
 <meta name="description" content="A small round button that sends files and messages between your own devices. Windows and Android.">
 <meta property="og:title" content="Hopp">
-<meta property="og:description" content="Files and chat between your own devices. Tiny apps for Windows and Android, made to work away from home with Tailscale.">
+<meta property="og:description" content="Files and chat between your own devices. Tiny apps for Windows and Android, also away from home with Tailscale.">
 <meta property="og:image" content="https://godgeous.github.io/hopp/share.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -77,7 +77,10 @@ canvas{display:block}
 #stage.pick #photo:not(.held){opacity:0;pointer-events:none}
 #photo.gone{opacity:0;pointer-events:none}
 
-#facts{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:460px;color:#fff;font-weight:600}
+#warn{margin-top:20px;max-width:460px}
+#warn summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 10px #1c4c6e99}
+#warn p{margin:4px 0 0;padding:12px 16px;border-radius:14px;background:#1c4c6e;font-size:16px;font-weight:400;text-shadow:none}
+#facts{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:460px;color:#fff;font-weight:600}
 #facts li{background:#1c4c6e;border-radius:14px;padding:12px 16px;line-height:1.3}
 #facts li:last-child{grid-column:1/-1;background:#1d2450}
 #facts b{display:block;font-size:28px;font-weight:900;line-height:1.2}#facts a{color:#fff;text-decoration:none;display:block}#facts a b{font-size:21px}
@@ -165,10 +168,11 @@ label.sw input:checked{background:var(--accent)}label.sw input:checked::after{le
     <a class="key" href="https://github.com/godgeous/hopp/releases/latest/download/Hopp.exe">Get it for Windows</a>
     <a class="key" href="https://github.com/godgeous/hopp/releases/latest/download/Hopp.apk">Get it for Android</a>
    </div>
+   <details id="warn"><summary>Windows shows a warning?</summary><p>Windows may show a blue window that says it protected your PC. It does this with new apps whose maker hasn't paid for a certificate. If you got Hopp from this page, choose <b>More info</b>, then <b>Run anyway</b>.</p></details>
    <ul id="facts">
-    <li><b><!--exe-->359 KB<!----></b> on Windows</li>
-    <li><b><!--apk-->109 KB<!----></b> on Android</li>
-    <li><a href="#away"><b>Away from home?</b> Hopp is made to reach your devices through Tailscale</a></li>
+    <li><b><!--exe-->374 KB<!----></b> on Windows</li>
+    <li><b><!--apk-->117 KB<!----></b> on Android</li>
+    <li><a href="#away"><b>Away from home?</b> Hopp reaches your devices through Tailscale</a></li>
    </ul>
    <p style="font-size:16px">Both apps together are smaller than one photo. Free, and no account needed.</p>
   </div>
@@ -211,8 +215,7 @@ label.sw input:checked{background:var(--accent)}label.sw input:checked::after{le
 <section class="band" id="away"><div class="in two">
  <div>
   <h2>A longer hop</h2>
-  <p>Hopp is made to work with <a href="https://tailscale.com">Tailscale</a>, a separate app that joins your devices when they aren't on the same Wi-Fi. Put Tailscale on both, then add the other device in Hopp by its Tailscale address.</p>
-  <p>This part is new and hasn't had much testing. <a href="https://github.com/godgeous/hopp/issues">Tell me how it goes</a>.</p>
+  <p>Hopp works with <a href="https://tailscale.com">Tailscale</a>, a separate app that joins your devices when they aren't on the same Wi-Fi. Put Tailscale on both, then add the other device in Hopp by its Tailscale address.</p>
  </div>
  <img src="tailscale.png" alt="A home and a café joined by a bridge" width="1280" height="720" loading="lazy">
 </div></section>
@@ -225,10 +228,10 @@ label.sw input:checked{background:var(--accent)}label.sw input:checked::after{le
   <li><div class="six"><canvas class="mini happy"></canvas></div><b class="big">Send</b>Hopp remembers the device, so you only do this once.</li>
  </ol>
  <div class="notes">
-  <p><b>On Windows 10 and 11.</b> Open Hopp.exe and choose Install. Windows may say that it protected your PC, because Hopp is new and doesn't have a paid certificate. If you got the file from here, choose More info, then Run anyway.</p>
+  <p><b>On Windows 10 and 11.</b> Open Hopp.exe and choose Install. You don't need a password.</p>
   <p><b>On Android 10 and newer.</b> Open Hopp.apk. Android asks you to allow installing from your browser first.</p>
   <p><b>Straight across.</b> Files and messages go from one of your devices to the other, locked on the way. Hopp keeps no copy online.</p>
-  <p><b>No Wi-Fi around?</b> One device makes a small network of its own, and the other joins it with a password or a QR code. Choose Connect without Wi-Fi where you add a device. This is new and may not work on every device.</p>
+  <p><b>No Wi-Fi around?</b> One device makes a small network of its own, and the other joins it with a password or a QR code. Choose Connect without Wi-Fi where you add a device. Whether it works depends on the Wi-Fi in your devices.</p>
   <p><b>Look back.</b> History lists every file you sent and received. You can search it, clear it and save it as a file.</p>
   <p><b>Always fresh.</b> Hopp looks for a new version once a day. You can turn that off, and nothing is installed until you say so.</p>
  </div>
