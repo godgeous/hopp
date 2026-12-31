@@ -14,7 +14,7 @@ Windows and Android. Free, and no account needed.
 </h3>
 
 <p align="center">
-<b><!--exe-->366 KB<!----> on Windows. <!--apk-->117 KB<!----> on Android.</b> Both together are smaller than one photo.<br>
+<b><!--exe-->372 KB<!----> on Windows. <!--apk-->121 KB<!----> on Android.</b> Both together are smaller than one photo.<br>
 <b>Away from home?</b> Hopp reaches your own devices through <a href="#away-from-home">Tailscale</a>.
 </p>
 
@@ -82,13 +82,22 @@ Hopp works with [Tailscale](https://tailscale.com), a separate app that joins yo
 ## What's new
 
 <!--new-->
+**Hopp 1.91**
+
+- Many small files arrive much faster.
+- Hopp tells you once when a new version is ready, and shows what is new after the update.
+- **Windows:** The panel is smaller. It shows the last 3 transfers, and View history shows the rest.
+- **Android:** You can turn off the permanent notification. See Settings.
+- **Android:** Connect without Wi-Fi uses faster Wi-Fi when both devices can.
+- **Android:** The chat shows that a file was saved in Downloads.
+
+<details><summary>Earlier versions</summary>
+
 **Hopp 1.9**
 
 - **Android:** When your phone shares its hotspot, it now finds the PC that uses it.
 - **Android:** The Share menu shows the icon you chose, and notifications show one icon, not two.
 - **Windows:** Nothing new here. This version has fixes for Android only.
-
-<details><summary>Earlier versions</summary>
 
 **Hopp 1.8**
 
